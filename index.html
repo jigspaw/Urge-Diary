@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Urge Diary</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Urge Diary</h1>
+        <p>One urge at a time.</p>
+    </header>
+
+    <main>
+
+        <section class="dashboard">
+
+            <div class="card">
+                <h3>Urges logged</h3>
+                <p id="total">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Urges resisted</h3>
+                <p id="resisted">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Resistance rate</h3>
+                <p id="rate">0%</p>
+            </div>
+
+        </section>
+
+        <button onclick="showForm()">
+            + Log an urge
+        </button>
+
+        <button onclick="startTimer()">
+            ♡ Take a pause
+        </button>
+
+        <section id="logForm" hidden>
+
+            <h2>Log an urge</h2>
+
+            <label>Habit</label>
+            <input type="text" id="habit">
+
+            <label>Urge intensity</label>
+
+            <input type="range"
+                   id="intensity"
+                   min="1"
+                   max="10"
+                   value="5">
+
+            <p id="intensityValue">5/10</p>
+
+            <label>Trigger</label>
+
+            <select id="trigger">
+                <option>Boredom</option>
+                <option>Stress</option>
+                <option>Anxiety</option>
+                <option>Loneliness</option>
+                <option>Tiredness</option>
+                <option>Other</option>
+            </select>
+
+            <label>Outcome</label>
+
+            <select id="outcome">
+                <option>Resisted</option>
+                <option>Gave in</option>
+            </select>
+
+            <button onclick="saveUrge()">
+                Save entry
+            </button>
+
+            <button onclick="closeForm()">
+                Cancel
+            </button>
+
+        </section>
+
+        <section class="card">
+
+            <h2>Urge history</h2>
+
+            <div id="history">
+                No entries yet.
+            </div>
+
+        </section>
+
+        <section id="timerSection" hidden>
+
+            <h2>Take a pause</h2>
+
+            <p>You don't have to act on the urge.</p>
+
+            <h1 id="timer">10:00</h1>
+
+            <button onclick="stopTimer()">
+                End pause
+            </button>
+
+        </section>
+
+    </main>
+
+<script src="script.js"></script>
+</body>
+</html>
